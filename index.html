@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudo de Química - Mol e Estequiometria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 15px 30px;
+            background: #2a2a3e;
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .tab-button:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .tab-button.active {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+
+        .tab-content {
+            display: none;
+            background: #2a2a3e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .sub-tab-button {
+            padding: 10px 20px;
+            background: #1a1a2e;
+            border: 2px solid #4ecdc4;
+            color: #4ecdc4;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .sub-tab-button:hover {
+            background: #4ecdc4;
+            color: #1a1a2e;
+        }
+
+        .sub-tab-button.active {
+            background: #4ecdc4;
+            color: #1a1a2e;
+        }
+
+        .sub-tab-content {
+            display: none;
+        }
+
+        .sub-tab-content.active {
+            display: block;
+        }
+
+        .quiz-container {
+            background: #1a1a2e;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .question {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .question-counter {
+            color: #4ecdc4;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            background: #2a2a3e;
+            border: 2px solid #444;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #00d4ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #00d4ff;
+            background: #363650;
+        }
+
+        .option.correct {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .nav-button {
+            padding: 12px 30px;
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #4ecdc4;
+            transform: scale(1.05);
+        }
+
+        .nav-button:disabled {
+            background: #444;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .info-section {
+            line-height: 1.8;
+        }
+
+        .info-section h3 {
+            color: #00d4ff;
+            margin: 20px 0 10px 0;
+            font-size: 1.5em;
+        }
+
+        .info-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-section ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        .formula {
+            background: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4ecdc4;
+            font-family: 'Courier New', monospace;
+            color: #4ecdc4;
+        }
+
+        .tip-box {
+            background: rgba(78, 205, 196, 0.1);
+            border: 2px solid #4ecdc4;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .tip-box strong {
+            color: #4ecdc4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Estudo de Química</h1>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('mol')">Mol</button>
+            <button class="tab-button" onclick="openTab('avogadro')">Número de Avogadro</button>
+            <button class="tab-button" onclick="openTab('balanceamento')">Balanceamento</button>
+            <button class="tab-button" onclick="openTab('estequiometria')">Estequiometria</button>
+        </div>
+
+        <!-- TAB MOL -->
+        <div id="mol" class="tab-content active">
+            <div class="sub-tabs">
+                <button class="sub-tab-button active" onclick="openSubTab('mol', 'quiz')">Quiz</button>
+                <button class="sub-tab-button" onclick="openSubTab('mol', 'teoria')">Como Funciona</button>
+                <button class="sub-tab-button" onclick="openSubTab('mol', 'dicas')">Dicas</button>
+                <button class="sub-tab-button" onclick="openSubTab('mol', 'curiosidades')">Curiosidades</button>
+            </div>
+
+            <div id="mol-quiz" class="sub-tab-content active">
+                <div class="quiz-container" id="mol-quiz-container"></div>
+            </div>
+
+            <div id="mol-teoria" class="sub-tab-content info-section">
+                <h3>O que é o Mol?</h3>
+                <p>O mol é uma unidade de medida fundamental em química que representa uma quantidade específica de partículas (átomos, moléculas, íons, etc.). É como uma "dúzia" ou "centena", mas em uma escala muito maior.</p>
+                
+                <div class="formula">1 mol = 6,02 × 10²³ partículas (Número de Avogadro)</div>
+                
+                <h3>Como Funciona?</h3>
+                <p>O mol relaciona a massa de uma substância com o número de partículas que ela contém. A massa molar (g/mol) é numericamente igual à massa atômica ou molecular encontrada na tabela periódica.</p>
+                
+                <p><strong>Exemplo:</strong> O carbono tem massa atômica 12u, então 1 mol de carbono tem massa de 12g e contém 6,02 × 10²³ átomos.</p>
+                
+                <h3>Fórmulas Importantes</h3>
+                <div class="formula">
+                    n = m / M<br>
+                    onde:<br>
+                    n = número de mols<br>
+                    m = massa da substância (g)<br>
+                    M = massa molar (g/mol)
+                </div>
+                
+                <div class="formula">
+                    n = N / Nₐ<br>
+                    onde:<br>
+                    N = número de partículas<br>
+                    Nₐ = Número de Avogadro (6,02 × 10²³)
+                </div>
+            </div>
+
+            <div id="mol-dicas" class="sub-tab-content info-section">
+                <h3>Dicas para Cálculos com Mol</h3>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 1:</strong> Sempre identifique o que o problema está pedindo: massa, número de mols ou número de partículas?
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 2:</strong> Calcule a massa molar somando as massas atômicas de todos os átomos da fórmula molecular.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 3:</strong> Use regra de três quando precisar converter entre diferentes substâncias em reações químicas.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 4:</strong> Memorize: 1 mol = 6,02 × 10²³ partículas. Esse número aparece em TODAS as questões!
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 5:</strong> Para gases nas CNTP (0°C, 1 atm): 1 mol = 22,4 L
+                </div>
+            </div>
+
+            <div id="mol-curiosidades" class="sub-tab-content info-section">
+                <h3>Curiosidades sobre o Mol</h3>
+                
+                <p>🎉 <strong>Dia do Mol:</strong> É comemorado em 23 de outubro às 6h02 (referência ao 6,02 × 10²³)!</p>
+                
+                <p>🌍 <strong>Dimensão gigantesca:</strong> Se você tivesse 1 mol de grãos de areia e os espalhasse por toda a superfície da Terra, formaria uma camada de vários metros de altura!</p>
+                
+                <p>👤 <strong>Origem do nome:</strong> A palavra "mol" vem do latim "moles", que significa "grande massa" ou "pilha".</p>
+                
+                <p>🔬 <strong>Amadeo Avogadro:</strong> O número de Avogadro foi nomeado em homenagem ao cientista italiano, mas ele nunca chegou a calcular esse número durante sua vida!</p>
+                
+                <p>⚖️ <strong>Massa incrível:</strong> 1 mol de átomos de ferro pesa apenas 56 gramas, mas contém mais de 602 sextilhões de átomos!</p>
+            </div>
+        </div>
+
+        <!-- TAB AVOGADRO -->
+        <div id="avogadro" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-button active" onclick="openSubTab('avogadro', 'quiz')">Quiz</button>
+                <button class="sub-tab-button" onclick="openSubTab('avogadro', 'teoria')">Como Funciona</button>
+                <button class="sub-tab-button" onclick="openSubTab('avogadro', 'dicas')">Dicas</button>
+                <button class="sub-tab-button" onclick="openSubTab('avogadro', 'curiosidades')">Curiosidades</button>
+            </div>
+
+            <div id="avogadro-quiz" class="sub-tab-content active">
+                <div class="quiz-container" id="avogadro-quiz-container"></div>
+            </div>
+
+            <div id="avogadro-teoria" class="sub-tab-content info-section">
+                <h3>O Número de Avogadro</h3>
+                <p>O Número de Avogadro (Nₐ) é uma constante fundamental que define quantas partículas existem em um mol de qualquer substância.</p>
+                
+                <div class="formula">Nₐ = 6,02214076 × 10²³ mol⁻¹<br>(Geralmente arredondado para 6,02 × 10²³)</div>
+                
+                <h3>Como Usar?</h3>
+                <p>O Número de Avogadro é usado para converter entre o número de partículas e o número de mols:</p>
+                
+                <div class="formula">
+                    N = n × Nₐ<br>
+                    ou<br>
+                    n = N / Nₐ
+                </div>
+                
+                <p><strong>Exemplo prático:</strong> Quantos átomos há em 2 mols de carbono?</p>
+                <p>N = 2 × 6,02 × 10²³ = 1,204 × 10²⁴ átomos</p>
+                
+                <h3>Aplicações</h3>
+                <ul>
+                    <li>Contar moléculas em uma amostra</li>
+                    <li>Calcular concentrações molares</li>
+                    <li>Relacionar massa com número de partículas</li>
+                    <li>Fundamentar cálculos estequiométricos</li>
+                </ul>
+            </div>
+
+            <div id="avogadro-dicas" class="sub-tab-content info-section">
+                <h3>Dicas para Usar o Número de Avogadro</h3>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 1:</strong> Sempre escreva o número em notação científica: 6,02 × 10²³
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 2:</strong> Lembre-se: mol → partículas (multiplica por Nₐ) | partículas → mol (divide por Nₐ)
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 3:</strong> O número de Avogadro vale para QUALQUER tipo de partícula: átomos, moléculas, íons, elétrons, etc.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 4:</strong> Em questões com múltiplas etapas, identifique quando precisa usar Avogadro para converter unidades.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 5:</strong> Cuidado com os expoentes! 10²³ é um número enorme, não confunda com 10⁻²³
+                </div>
+            </div>
+
+            <div id="avogadro-curiosidades" class="sub-tab-content info-section">
+                <h3>Curiosidades sobre Avogadro</h3>
+                
+                <p>🧑‍🔬 <strong>Quem foi Avogadro?</strong> Amadeo Avogadro (1776-1856) foi um físico e químico italiano que propôs que volumes iguais de gases contêm o mesmo número de moléculas.</p>
+                
+                <p>🎯 <strong>Precisão moderna:</strong> Desde 2019, o Número de Avogadro é definido exatamente como 6,02214076 × 10²³, sem incerteza!</p>
+                
+                <p>🍎 <strong>Comparação visual:</strong> Se você tivesse 6,02 × 10²³ maçãs, poderia cobrir a superfície da Terra com uma camada de 150 km de espessura!</p>
+                
+                <p>⏱️ <strong>Contando moléculas:</strong> Se você contasse uma molécula por segundo, levaria mais de 19 trilhões de anos para contar um mol!</p>
+                
+                <p>🔢 <strong>Número especial:</strong> O Número de Avogadro é uma das sete constantes fundamentais que definem o Sistema Internacional de Unidades (SI).</p>
+            </div>
+        </div>
+
+        <!-- TAB BALANCEAMENTO -->
+        <div id="balanceamento" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-button active" onclick="openSubTab('balanceamento', 'quiz')">Quiz</button>
+                <button class="sub-tab-button" onclick="openSubTab('balanceamento', 'teoria')">Como Fazer</button>
+                <button class="sub-tab-button" onclick="openSubTab('balanceamento', 'dicas')">Dicas</button>
+                <button class="sub-tab-button" onclick="openSubTab('balanceamento', 'curiosidades')">Curiosidades</button>
+            </div>
+
+            <div id="balanceamento-quiz" class="sub-tab-content active">
+                <div class="quiz-container" id="balanceamento-quiz-container"></div>
+            </div>
+
+            <div id="balanceamento-teoria" class="sub-tab-content info-section">
+                <h3>O que é Balanceamento?</h3>
+                <p>Balanceamento de equações químicas é o processo de ajustar os coeficientes das substâncias para que o número de átomos de cada elemento seja igual nos reagentes e produtos, respeitando a Lei de Lavoisier (conservação da massa).</p>
+                
+                <h3>Método por Tentativa</h3>
+                <p><strong>Passo 1:</strong> Comece balanceando os elementos que aparecem em menos substâncias</p>
+                <p><strong>Passo 2:</strong> Deixe hidrogênio e oxigênio por último (geralmente)</p>
+                <p><strong>Passo 3:</strong> Ajuste os coeficientes (números na frente das fórmulas)</p>
+                <p><strong>Passo 4:</strong> Verifique se todos os elementos estão balanceados</p>
+                
+                <div class="formula">
+                    Exemplo: H₂ + O₂ → H₂O<br>
+                    Balanceado: 2H₂ + O₂ → 2H₂O<br><br>
+                    Reagentes: 4H e 2O<br>
+                    Produtos: 4H e 2O ✓
+                </div>
+                
+                <h3>Método Algébrico (Redox)</h3>
+                <p>Para reações de oxidação-redução:</p>
+                <ul>
+                    <li>Identifique os elementos que mudam o NOX</li>
+                    <li>Calcule a variação do NOX</li>
+                    <li>Inverta e simplifique os valores</li>
+                    <li>Complete o balanceamento</li>
+                </ul>
+            </div>
+
+            <div id="balanceamento-dicas" class="sub-tab-content info-section">
+                <h3>Dicas para Balanceamento</h3>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 1:</strong> NUNCA altere os índices (números pequenos), apenas os coeficientes!
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 2:</strong> Comece por elementos que aparecem apenas uma vez de cada lado da equação.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 3:</strong> Deixe H e O por último, pois geralmente aparecem em várias substâncias.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 4:</strong> Se aparecerem frações, multiplique TODA a equação por um número que as elimine.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 5:</strong> Sempre faça a verificação final: conte os átomos de cada elemento dos dois lados!
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 6:</strong> Para combustão completa, o produto sempre será CO₂ + H₂O
+                </div>
+            </div>
+
+            <div id="balanceamento-curiosidades" class="sub-tab-content info-section">
+                <h3>Curiosidades sobre Balanceamento</h3>
+                
+                <p>⚖️ <strong>Lei de Lavoisier:</strong> "Na natureza nada se cria, nada se perde, tudo se transforma" - base do balanceamento!</p>
+                
+                <p>🎯 <strong>Equação mais longa:</strong> Algumas reações orgânicas podem ter equações balanceadas com coeficientes superiores a 100!</p>
+                
+                <p>🔥 <strong>Combustão perfeita:</strong> A combustão completa de hidrocarbonetos sempre produz apenas CO₂ e H₂O - isso facilita muito o balanceamento!</p>
+                
+                <p>💻 <strong>Algoritmos complexos:</strong> Existem softwares que usam álgebra linear e matrizes para balancear equações muito complexas automaticamente.</p>
+                
+                <p>🌟 <strong>Reações impossíveis:</strong> Algumas equações não podem ser balanceadas porque a reação simplesmente não ocorre na natureza!</p>
+            </div>
+        </div>
+
+        <!-- TAB ESTEQUIOMETRIA -->
+        <div id="estequiometria" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-button active" onclick="openSubTab('estequiometria', 'quiz')">Quiz</button>
+                <button class="sub-tab-button" onclick="openSubTab('estequiometria', 'teoria')">Como Fazer</button>
+                <button class="sub-tab-button" onclick="openSubTab('estequiometria', 'dicas')">Dicas</button>
+                <button class="sub-tab-button" onclick="openSubTab('estequiometria', 'curiosidades')">Curiosidades</button>
+            </div>
+
+            <div id="estequiometria-quiz" class="sub-tab-content active">
+                <div class="quiz-container" id="estequiometria-quiz-container"></div>
+            </div>
+
+            <div id="estequiometria-teoria" class="sub-tab-content info-section">
+                <h3>O que é Estequiometria?</h3>
+                <p>Estequiometria é o cálculo das quantidades de reagentes e produtos envolvidos em uma reação química. É baseada na proporção entre os coeficientes da equação balanceada.</p>
+                
+                <h3>Passo a Passo</h3>
+                <div class="formula">
+                    1. Escrever e BALANCEAR a equação<br>
+                    2. Calcular massas molares necessárias<br>
+                    3. Converter os dados para mols<br>
+                    4. Usar proporção dos coeficientes<br>
+                    5. Converter o resultado para a unidade pedida
+                </div>
+                
+                <h3>Tipos de Cálculos</h3>
+                <ul>
+                    <li><strong>Massa-Massa:</strong> Relaciona massas de reagentes e produtos</li>
+                    <li><strong>Massa-Volume:</strong> Para reações envolvendo gases</li>
+                    <li><strong>Reagente Limitante:</strong> Determina qual reagente limita a reação</li>
+                    <li><strong>Pureza:</strong> Considera impurezas nas substâncias</li>
+                    <li><strong>Rendimento:</strong> Compara quantidade teórica com real</li>
+                </ul>
+                
+                <div class="formula">
+                    Fórmula do Rendimento:<br>
+                    R% = (quantidade obtida / quantidade teórica) × 100
+                </div>
+            </div>
+
+            <div id="estequiometria-dicas" class="sub-tab-content info-section">
+                <h3>Dicas para Estequiometria</h3>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 1:</strong> SEMPRE balance a equação PRIMEIRO! Sem isso, todos os cálculos estarão errados.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 2:</strong> Monte uma "tabela" organizando: dado, pedido, massas molares, e conversões.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 3:</strong> A proporção entre os coeficientes é igual à proporção entre os mols!
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 4:</strong> Para reagente limitante: calcule quantos mols de produto cada reagente formaria. O menor é o limitante!
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 5:</strong> Pureza: multiplique a massa dada pela pureza (em decimal) antes de calcular.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 6:</strong> Excesso: depois de identificar o limitante, calcule quanto sobra do reagente em excesso.
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Dica 7:</strong> Use regra de três quando estiver em dúvida sobre as proporções!
+                </div>
+            </div>
+
+            <div id="estequiometria-curiosidades" class="sub-tab-content info-section">
+                <h3>Curiosidades sobre Estequiometria</h3>
+                
+                <p>🏭 <strong>Aplicação industrial:</strong> A estequiometria é essencial em indústrias químicas para otimizar custos e evitar desperdícios de reagentes caros!</p>
+                
+                <p>🍰 <strong>Receita de bolo:</strong> Estequiometria é como seguir uma receita: se você tem farinha para 2 bolos mas ovos apenas para 1, você só faz 1 bolo (reagente limitante)!</p>
+                
+                <p>💰 <strong>Economia bilionária:</strong> Um erro de 1% em cálculos estequiométricos pode custar milhões de dólares para grandes indústrias químicas.</p>
+                
+                <p>🚀 <strong>Foguetes espaciais:</strong> Os cálculos de combustível de foguetes dependem totalmente de estequiometria precisa - um erro pode ser catastrófico!</p>
+                
+                <p>🌱 <strong>Agricultura:</strong> Fertilizantes são aplicados usando cálculos estequiométricos para garantir a quantidade ideal de nutrientes.</p>
+                
+                <p>💊 <strong>Medicamentos:</strong> A dosagem precisa de remédios é calculada usando princípios estequiométricos!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Banco de questões
+        const quizData = {
+            mol: [
+                {q: "Quantos átomos existem em 1 mol de carbono?", o: ["6,02 × 10²³", "12 × 10²³", "1 × 10²³", "3,01 × 10²³"], a: 0},
+                {q: "Qual a massa de 2 mols de água (H₂O)? (H=1, O=16)", o: ["18g", "36g", "54g", "72g"], a: 1},
+                {q: "Quantos mols existem em 88g de CO₂? (C=12, O=16)", o: ["1 mol", "2 mols", "3 mols", "4 mols"], a: 1},
+                {q: "A massa molar do H₂SO₄ é: (H=1, S=32, O=16)", o: ["98 g/mol", "100 g/mol", "96 g/mol", "102 g/mol"], a: 0},
+                {q: "Em 0,5 mol de NaCl existem quantos átomos totais? (Na + Cl)", o: ["3,01 × 10²³", "6,02 × 10²³", "1,204 × 10²⁴", "9,03 × 10²³"], a: 1},
+                {q: "Qual o volume ocupado por 2 mols de gás nas CNTP?", o: ["11,2 L", "22,4 L", "44,8 L", "67,2 L"], a: 2},
+                {q: "Quantos mols há em 3,01 × 10²³ moléculas?", o: ["0,5 mol", "1 mol", "1,5 mol", "2 mols"], a: 0},
+                {q: "A massa de 0,25 mol de Ca(OH)₂ é: (Ca=40, O=16, H=1)", o: ["18,5g", "37g", "74g", "9,25g"], a: 0},
+                {q: "Quantos átomos de oxigênio há em 1 mol de Ca(OH)₂?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "3,01 × 10²³", "2,408 × 10²⁴"], a: 1},
+                {q: "Se 1 mol de uma substância tem 180g, qual sua massa molar?", o: ["90 g/mol", "180 g/mol", "360 g/mol", "270 g/mol"], a: 1},
+                {q: "Quantos mols existem em 54g de água? (H₂O: 18g/mol)", o: ["1 mol", "2 mols", "3 mols", "4 mols"], a: 2},
+                {q: "A massa de 1,5 mol de O₂ é: (O=16)", o: ["24g", "32g", "48g", "64g"], a: 2},
+                {q: "Quantas moléculas há em 2 mols de H₂?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "3,01 × 10²³", "2,408 × 10²⁴"], a: 1},
+                {q: "Qual a massa molar do Ca₃(PO₄)₂? (Ca=40, P=31, O=16)", o: ["310 g/mol", "155 g/mol", "620 g/mol", "465 g/mol"], a: 0},
+                {q: "Em 0,1 mol de glicose (C₆H₁₂O₆) há quantos átomos de carbono?", o: ["6 × 10²³", "6,02 × 10²³", "3,01 × 10²³", "6,02 × 10²²"], a: 3},
+                {q: "Quantos mols de átomos há em 1 mol de H₂O?", o: ["1 mol", "2 mols", "3 mols", "18 mols"], a: 2},
+                {q: "A massa de 0,5 mol de CaCO₃ é: (Ca=40, C=12, O=16)", o: ["50g", "100g", "25g", "75g"], a: 0},
+                {q: "Quantas moléculas há em 11,2 L de gás nas CNTP?", o: ["3,01 × 10²³", "6,02 × 10²³", "1,204 × 10²⁴", "9,03 × 10²³"], a: 0},
+                {q: "Se 0,25 mol de uma substância pesa 20g, qual sua massa molar?", o: ["80 g/mol", "40 g/mol", "5 g/mol", "20 g/mol"], a: 0},
+                {q: "Quantos átomos de hidrogênio há em 0,5 mol de H₂SO₄?", o: ["6,02 × 10²³", "3,01 × 10²³", "1,204 × 10²⁴", "1,505 × 10²³"], a: 0},
+                {q: "Qual o volume de 0,5 mol de gás nas CNTP?", o: ["11,2 L", "22,4 L", "5,6 L", "16,8 L"], a: 0},
+                {q: "A massa molar do Al₂(SO₄)₃ é: (Al=27, S=32, O=16)", o: ["342 g/mol", "294 g/mol", "384 g/mol", "456 g/mol"], a: 0},
+                {q: "Quantos mols há em 1,204 × 10²⁴ átomos?", o: ["1 mol", "2 mols", "3 mols", "4 mols"], a: 1},
+                {q: "Em 2 mols de NH₃, quantos átomos de hidrogênio há?", o: ["3,61 × 10²⁴", "1,806 × 10²⁴", "6,02 × 10²³", "1,204 × 10²⁴"], a: 0},
+                {q: "Qual a massa de 3 mols de NaCl? (Na=23, Cl=35,5)", o: ["58,5g", "117g", "175,5g", "234g"], a: 2},
+                {q: "Quantas moléculas há em 88g de CO₂? (CO₂=44g/mol)", o: ["6,02 × 10²³", "1,204 × 10²⁴", "3,01 × 10²³", "2,408 × 10²⁴"], a: 1},
+                {q: "Em 1 mol de CaCl₂, quantos íons totais há?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴", "2,408 × 10²⁴"], a: 2},
+                {q: "Qual a massa de 0,2 mol de glicose? (C₆H₁₂O₆: 180g/mol)", o: ["36g", "18g", "72g", "90g"], a: 0},
+                {q: "Quantos mols há em 160g de Fe₂O₃? (Fe=56, O=16)", o: ["1 mol", "2 mols", "0,5 mol", "1,5 mol"], a: 0},
+                {q: "Em 67,2 L de gás nas CNTP há quantos mols?", o: ["1 mol", "2 mols", "3 mols", "4 mols"], a: 2},
+                {q: "A massa molar do ácido nítrico (HNO₃) é: (H=1, N=14, O=16)", o: ["63 g/mol", "80 g/mol", "47 g/mol", "79 g/mol"], a: 0},
+                {q: "Quantos átomos há em 0,25 mol de He?", o: ["1,505 × 10²³", "3,01 × 10²³", "6,02 × 10²³", "7,525 × 10²²"], a: 0},
+                {q: "Qual a massa de 4 mols de CH₄? (C=12, H=1)", o: ["64g", "16g", "32g", "48g"], a: 0},
+                {q: "Em 1 mol de (NH₄)₂SO₄, quantos átomos de nitrogênio há?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "3,01 × 10²³", "2,408 × 10²⁴"], a: 1},
+                {q: "Quantos mols há em 3,01 × 10²⁴ moléculas de H₂O?", o: ["2,5 mols", "5 mols", "7,5 mols", "10 mols"], a: 1},
+                {q: "A massa de 1,5 mol de NaOH é: (Na=23, O=16, H=1)", o: ["40g", "60g", "80g", "100g"], a: 1},
+                {q: "Quantos átomos de oxigênio há em 0,5 mol de Al₂O₃?", o: ["9,03 × 10²³", "1,806 × 10²⁴", "6,02 × 10²³", "1,204 × 10²⁴"], a: 0},
+                {q: "Qual o volume de 0,25 mol de gás nas CNTP?", o: ["5,6 L", "11,2 L", "2,8 L", "8,4 L"], a: 0},
+                {q: "Em 106g de Na₂CO₃, quantos mols há? (Na=23, C=12, O=16)", o: ["0,5 mol", "1 mol", "1,5 mol", "2 mols"], a: 1},
+                {q: "Quantas moléculas há em 0,75 mol de O₂?", o: ["4,515 × 10²³", "6,02 × 10²³", "7,525 × 10²³", "9,03 × 10²³"], a: 0},
+                {q: "A massa molar do sulfato de amônio é: (NH₄)₂SO₄", o: ["132 g/mol", "114 g/mol", "96 g/mol", "148 g/mol"], a: 0},
+                {q: "Quantos mols de átomos há em 2 mols de CO₂?", o: ["4 mols", "6 mols", "8 mols", "2 mols"], a: 1},
+                {q: "Qual a massa de 0,1 mol de sacarose? (C₁₂H₂₂O₁₁: 342g/mol)", o: ["34,2g", "68,4g", "17,1g", "51,3g"], a: 0},
+                {q: "Em 3 mols de H₃PO₄, quantos átomos totais há?", o: ["1,204 × 10²⁵", "2,408 × 10²⁴", "4,816 × 10²⁴", "6,02 × 10²³"], a: 0},
+                {q: "Quantos mols há em 224 L de gás nas CNTP?", o: ["5 mols", "10 mols", "15 mols", "20 mols"], a: 1},
+                {q: "A massa de 2,5 mols de HCl é: (H=1, Cl=35,5)", o: ["91,25g", "36,5g", "73g", "109,5g"], a: 0},
+                {q: "Quantos íons há em 0,5 mol de MgCl₂?", o: ["9,03 × 10²³", "1,806 × 10²⁴", "6,02 × 10²³", "1,204 × 10²⁴"], a: 0},
+                {q: "Qual a massa molar do permanganato de potássio (KMnO₄)?", o: ["158 g/mol", "142 g/mol", "174 g/mol", "126 g/mol"], a: 0}
+            ],
+            avogadro: [
+                {q: "O Número de Avogadro vale:", o: ["6,02 × 10²³", "6,02 × 10⁻²³", "3,01 × 10²³", "1,204 × 10²⁴"], a: 0},
+                {q: "Quantas moléculas há em 2 mols de qualquer substância?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "3,01 × 10²³", "2,408 × 10²⁴"], a: 1},
+                {q: "1,806 × 10²⁴ átomos correspondem a quantos mols?", o: ["1 mol", "2 mols", "3 mols", "4 mols"], a: 2},
+                {q: "Quantos átomos há em 0,5 mol de hélio?", o: ["3,01 × 10²³", "6,02 × 10²³", "1,204 × 10²⁴", "1,505 × 10²³"], a: 0},
+                {q: "3,01 × 10²³ moléculas representam:", o: ["0,25 mol", "0,5 mol", "0,75 mol", "1 mol"], a: 1},
+                {q: "Em 4 mols de N₂, quantas moléculas há?", o: ["1,204 × 10²⁴", "2,408 × 10²⁴", "3,612 × 10²⁴", "4,816 × 10²⁴"], a: 1},
+                {q: "Quantos mols correspondem a 9,03 × 10²³ átomos?", o: ["1 mol", "1,5 mol", "2 mols", "2,5 mols"], a: 1},
+                {q: "Em 1 mol de H₂O, quantos átomos totais há?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴", "2,408 × 10²⁴"], a: 2},
+                {q: "4,515 × 10²³ moléculas equivalem a:", o: ["0,5 mol", "0,75 mol", "1 mol", "1,25 mol"], a: 1},
+                {q: "Quantos elétrons há em 1 mol de elétrons?", o: ["6,02 × 10²³", "3,01 × 10²³", "1,204 × 10²⁴", "9,03 × 10²³"], a: 0},
+                {q: "Em 0,25 mol de O₂, quantas moléculas há?", o: ["1,505 × 10²³", "3,01 × 10²³", "4,515 × 10²³", "6,02 × 10²³"], a: 0},
+                {q: "2,408 × 10²⁴ átomos correspondem a:", o: ["2 mols", "4 mols", "6 mols", "8 mols"], a: 1},
+                {q: "Quantos íons há em 2 mols de Na⁺?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴", "2,408 × 10²⁴"], a: 1},
+                {q: "7,525 × 10²² átomos equivalem a quantos mols?", o: ["0,0125 mol", "0,125 mol", "0,25 mol", "1,25 mol"], a: 1},
+                {q: "Em 1,5 mol de Cl₂, quantas moléculas há?", o: ["6,02 × 10²³", "9,03 × 10²³", "1,204 × 10²⁴", "1,505 × 10²⁴"], a: 1},
+                {q: "Quantos mols há em 1,204 × 10²⁵ moléculas?", o: ["10 mols", "20 mols", "30 mols", "40 mols"], a: 1},
+                {q: "Em 0,1 mol de qualquer substância há quantas partículas?", o: ["6,02 × 10²²", "6,02 × 10²³", "6,02 × 10²⁴", "6,02 × 10²¹"], a: 0},
+                {q: "5 mols de CO₂ contém quantas moléculas?", o: ["1,204 × 10²⁴", "3,01 × 10²⁴", "4,515 × 10²⁴", "6,02 × 10²⁴"], a: 1},
+                {q: "1,505 × 10²⁴ átomos representam:", o: ["1,5 mols", "2 mols", "2,5 mols", "3 mols"], a: 2},
+                {q: "Quantas moléculas há em 0,01 mol de H₂?", o: ["6,02 × 10²¹", "6,02 × 10²²", "6,02 × 10²³", "6,02 × 10²⁴"], a: 0},
+                {q: "Em 3 mols de NH₃, quantas moléculas há?", o: ["1,806 × 10²⁴", "2,408 × 10²⁴", "3,01 × 10²⁴", "3,612 × 10²⁴"], a: 0},
+                {q: "6,02 × 10²² átomos correspondem a:", o: ["0,001 mol", "0,01 mol", "0,1 mol", "1 mol"], a: 2},
+                {q: "Quantos íons totais há em 1 mol de NaCl?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴", "2,408 × 10²⁴"], a: 1},
+                {q: "Em 2,5 mols de O₂, quantas moléculas há?", o: ["1,505 × 10²⁴", "1,806 × 10²⁴", "2,107 × 10²⁴", "2,408 × 10²⁴"], a: 0},
+                {q: "3,612 × 10²⁴ moléculas equivalem a:", o: ["4 mols", "5 mols", "6 mols", "7 mols"], a: 2},
+                {q: "Quantos átomos há em 0,75 mol de argônio?", o: ["4,515 × 10²³", "6,02 × 10²³", "7,525 × 10²³", "9,03 × 10²³"], a: 0},
+                {q: "Em 10 mols de qualquer substância há quantas partículas?", o: ["6,02 × 10²³", "6,02 × 10²⁴", "6,02 × 10²⁵", "6,02 × 10²⁶"], a: 1},
+                {q: "1,204 × 10²³ átomos representam:", o: ["0,1 mol", "0,2 mol", "0,5 mol", "1 mol"], a: 1},
+                {q: "Quantas moléculas há em 0,5 mol de CO?", o: ["3,01 × 10²³", "4,515 × 10²³", "6,02 × 10²³", "7,525 × 10²³"], a: 0},
+                {q: "Em 1 mol de Ca(OH)₂, quantos íons OH⁻ há?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴", "2,408 × 10²⁴"], a: 1},
+                {q: "4,816 × 10²⁴ átomos equivalem a:", o: ["6 mols", "8 mols", "10 mols", "12 mols"], a: 1},
+                {q: "Quantos prótons há em 1 mol de prótons?", o: ["6,02 × 10²³", "3,01 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴"], a: 0},
+                {q: "Em 0,05 mol de N₂, quantas moléculas há?", o: ["3,01 × 10²²", "6,02 × 10²²", "9,03 × 10²²", "1,204 × 10²³"], a: 0},
+                {q: "2,107 × 10²⁴ moléculas representam:", o: ["2,5 mols", "3 mols", "3,5 mols", "4 mols"], a: 2},
+                {q: "Quantos nêutrons há em 2 mols de nêutrons?", o: ["6,02 × 10²³", "1,204 × 10²⁴", "1,806 × 10²⁴", "2,408 × 10²⁴"], a: 1},
+                {q: "Em 0,2 mol de SO₂, quantas moléculas há?", o: ["1,204 × 10²³", "1,505 × 10²³", "1,806 × 10²³", "2,107 × 10²³"], a: 0},
+                {q: "9,03 × 10²⁴ átomos correspondem a:", o: ["10 mols", "15 mols", "20 mols", "25 mols"], a: 1},
+                {q: "Quantas moléculas há em 3,5 mols de CH₄?", o: ["1,806 × 10²⁴", "2,107 × 10²⁴", "2,408 × 10²⁴", "2,709 × 10²⁴"], a: 1},
+                {q: "Em 1 mol de Al₂O₃, quantos átomos totais há?", o: ["3,01 × 10²⁴", "6,02 × 10²³", "1,806 × 10²⁴", "1,204 × 10²⁴"], a: 0},
+                {q: "6,02 × 10²⁴ moléculas equivalem a:", o: ["5 mols", "10 mols", "15 mols", "20 mols"], a: 1},
+                {q: "Quantos átomos há em 0,3 mol de ferro?", o: ["1,806 × 10²³", "2,107 × 10²³", "2,408 × 10²³", "3,01 × 10²³"], a: 0},
+                {q: "Em 4,5 mols de H₂O, quantas moléculas há?", o: ["2,408 × 10²⁴", "2,709 × 10²⁴", "3,01 × 10²⁴", "3,311 × 10²⁴"], a: 1},
+                {q: "1,505 × 10²³ íons representam:", o: ["0,15 mol", "0,25 mol", "0,35 mol", "0,45 mol"], a: 1},
+                {q: "Quantas partículas há em 0,15 mol de qualquer substância?", o: ["9,03 × 10²²", "1,204 × 10²³", "1,505 × 10²³", "1,806 × 10²³"], a: 0},
+                {q: "Em 6 mols de O₃, quantas moléculas há?", o: ["3,01 × 10²⁴", "3,311 × 10²⁴", "3,612 × 10²⁴", "3,913 × 10²⁴"], a: 2},
+                {q: "2,709 × 10²⁴ átomos correspondem a:", o: ["3,5 mols", "4 mols", "4,5 mols", "5 mols"], a: 2},
+                {q: "Quantos elétrons há em 0,4 mol de elétrons?", o: ["2,408 × 10²³", "3,01 × 10²³", "3,612 × 10²³", "4,214 × 10²³"], a: 0},
+                {q: "Em 1,25 mols de N₂O, quantas moléculas há?", o: ["7,525 × 10²³", "8,03 × 10²³", "8,535 × 10²³", "9,04 × 10²³"], a: 0},
+                {q: "5,418 × 10²⁴ moléculas equivalem a:", o: ["7 mols", "8 mols", "9 mols", "10 mols"], a: 2},
+                {q: "Quantos átomos há em 0,6 mol de cobre?", o: ["3,612 × 10²³", "4,214 × 10²³", "4,816 × 10²³", "5,418 × 10²³"], a: 0}
+            ],
+            balanceamento: [
+                {q: "Balanceie: H₂ + O₂ → H₂O. Soma dos coeficientes:", o: ["5", "6", "7", "8"], a: 0},
+                {q: "Balanceie: N₂ + H₂ → NH₃. Coeficiente do H₂:", o: ["1", "2", "3", "4"], a: 2},
+                {q: "Em: C + O₂ → CO₂, a equação está balanceada?", o: ["Sim", "Não", "Falta balancear C", "Falta balancear O"], a: 0},
+                {q: "Balanceie: Fe + O₂ → Fe₂O₃. Coeficiente do Fe:", o: ["2", "3", "4", "5"], a: 2},
+                {q: "Balanceie: CH₄ + O₂ → CO₂ + H₂O. Coeficiente do O₂:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Em: Al + HCl → AlCl₃ + H₂, qual coeficiente do HCl?", o: ["2", "3", "4", "6"], a: 1},
+                {q: "Balanceie: Ca + H₂O → Ca(OH)₂ + H₂. Soma dos coeficientes:", o: ["5", "6", "7", "8"], a: 1},
+                {q: "Balanceie: C₂H₆ + O₂ → CO₂ + H₂O. Coeficiente do CO₂:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Em: Mg + O₂ → MgO, qual coeficiente do Mg?", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: P₄ + O₂ → P₂O₅. Coeficiente do O₂:", o: ["3", "4", "5", "6"], a: 2},
+                {q: "Em: KClO₃ → KCl + O₂, qual coeficiente do O₂?", o: ["1", "2", "3", "4"], a: 2},
+                {q: "Balanceie: Na + H₂O → NaOH + H₂. Soma dos coeficientes:", o: ["6", "7", "8", "9"], a: 0},
+                {q: "Em: C₃H₈ + O₂ → CO₂ + H₂O, qual coeficiente do O₂?", o: ["3", "4", "5", "6"], a: 2},
+                {q: "Balanceie: NH₃ + O₂ → NO + H₂O. Coeficiente do NH₃:", o: ["2", "3", "4", "5"], a: 2},
+                {q: "Em: Al₂O₃ + HCl → AlCl₃ + H₂O, coeficiente do HCl:", o: ["3", "4", "5", "6"], a: 3},
+                {q: "Balanceie: C₄H₁₀ + O₂ → CO₂ + H₂O. Coeficiente do H₂O:", o: ["3", "4", "5", "6"], a: 2},
+                {q: "Em: Fe₂O₃ + C → Fe + CO₂, qual coeficiente do C?", o: ["2", "3", "4", "6"], a: 1},
+                {q: "Balanceie: H₂SO₄ + NaOH → Na₂SO₄ + H₂O. Soma dos coeficientes:", o: ["5", "6", "7", "8"], a: 1},
+                {q: "Em: Zn + HCl → ZnCl₂ + H₂, qual coeficiente do HCl?", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: C₂H₅OH + O₂ → CO₂ + H₂O. Coeficiente do O₂:", o: ["2", "3", "4", "5"], a: 1},
+                {q: "Em: CaCO₃ → CaO + CO₂, a equação está balanceada?", o: ["Sim", "Não", "Falta Ca", "Falta O"], a: 0},
+                {q: "Balanceie: N₂O₅ + H₂O → HNO₃. Coeficiente do HNO₃:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Em: Cu + HNO₃ → Cu(NO₃)₂ + NO + H₂O, coeficiente do HNO₃:", o: ["4", "6", "8", "10"], a: 2},
+                {q: "Balanceie: SO₂ + O₂ → SO₃. Soma dos coeficientes:", o: ["5", "6", "7", "8"], a: 1},
+                {q: "Em: C₆H₁₂O₆ + O₂ → CO₂ + H₂O, coeficiente do CO₂:", o: ["4", "5", "6", "7"], a: 2},
+                {q: "Balanceie: Cl₂ + NaBr → NaCl + Br₂. A equação está balanceada?", o: ["Sim", "Não, falta Cl₂", "Não, falta NaBr", "Não, falta tudo"], a: 0},
+                {q: "Em: NH₄NO₃ → N₂O + H₂O, a equação está balanceada?", o: ["Sim", "Não", "Falta N₂O", "Falta H₂O"], a: 0},
+                {q: "Balanceie: Pb(NO₃)₂ + KI → PbI₂ + KNO₃. Coeficiente do KI:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Em: H₃PO₄ + Ca(OH)₂ → Ca₃(PO₄)₂ + H₂O, coeficiente do H₃PO₄:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: C₅H₁₂ + O₂ → CO₂ + H₂O. Coeficiente do O₂:", o: ["6", "7", "8", "9"], a: 2},
+                {q: "Em: BaCl₂ + Na₂SO₄ → BaSO₄ + NaCl, coeficiente do NaCl:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: Fe₃O₄ + H₂ → Fe + H₂O. Coeficiente do H₂:", o: ["2", "3", "4", "5"], a: 2},
+                {q: "Em: Al + Fe₂O₃ → Al₂O₃ + Fe, qual coeficiente do Al?", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: C₂H₂ + O₂ → CO₂ + H₂O. Soma dos coeficientes:", o: ["9", "10", "11", "12"], a: 1},
+                {q: "Em: MnO₂ + HCl → MnCl₂ + Cl₂ + H₂O, coeficiente do HCl:", o: ["2", "3", "4", "5"], a: 2},
+                {q: "Balanceie: H₂S + O₂ → SO₂ + H₂O. Coeficiente do O₂:", o: ["2", "3", "4", "5"], a: 1},
+                {q: "Em: KMnO₄ + HCl → KCl + MnCl₂ + Cl₂ + H₂O, coeficiente do Cl₂:", o: ["3", "4", "5", "6"], a: 2},
+                {q: "Balanceie: C₇H₁₆ + O₂ → CO₂ + H₂O. Coeficiente do CO₂:", o: ["5", "6", "7", "8"], a: 2},
+                {q: "Em: Na₂CO₃ + HCl → NaCl + CO₂ + H₂O, coeficiente do HCl:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: P + O₂ → P₂O₃. Coeficiente do P:", o: ["2", "3", "4", "5"], a: 2},
+                {q: "Em: AgNO₃ + NaCl → AgCl + NaNO₃, a equação está balanceada?", o: ["Sim", "Não", "Falta Ag", "Falta Cl"], a: 0},
+                {q: "Balanceie: C₈H₁₈ + O₂ → CO₂ + H₂O. Coeficiente do H₂O:", o: ["7", "8", "9", "10"], a: 2},
+                {q: "Em: CuO + H₂ → Cu + H₂O, a equação está balanceada?", o: ["Sim", "Não", "Falta Cu", "Falta H"], a: 0},
+                {q: "Balanceie: Mg₃N₂ + H₂O → Mg(OH)₂ + NH₃. Coeficiente do H₂O:", o: ["3", "4", "5", "6"], a: 3},
+                {q: "Em: Fe + S → FeS, a equação está balanceada?", o: ["Sim", "Não", "Falta Fe", "Falta S"], a: 0},
+                {q: "Balanceie: C₁₀H₂₂ + O₂ → CO₂ + H₂O. Soma dos coeficientes:", o: ["43", "44", "45", "46"], a: 0},
+                {q: "Em: HgO → Hg + O₂, qual coeficiente do HgO?", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Balanceie: NH₄Cl + Ca(OH)₂ → CaCl₂ + NH₃ + H₂O. Coeficiente do NH₄Cl:", o: ["1", "2", "3", "4"], a: 1},
+                {q: "Em: C + CO₂ → CO, qual coeficiente do CO?", o: ["1", "2", "3", "4"], a: 1}
+            ],
+            estequiometria: [
+                {q: "Em 2H₂ + O₂ → 2H₂O, quantos mols de H₂O são formados com 4 mols de H₂?", o: ["2 mols", "4 mols", "6 mols", "8 mols"], a: 1},
+                {q: "Na reação N₂ + 3H₂ → 2NH₃, quantos mols de H₂ são necessários para 2 mols de N₂?", o: ["3 mols", "4 mols", "5 mols", "6 mols"], a: 3},
+                {q: "Em C + O₂ → CO₂, qual a massa de CO₂ formada com 12g de C? (C=12, O=16)", o: ["22g", "32g", "44g", "56g"], a: 2},
+                {q: "Na reação 2Mg + O₂ → 2MgO, com 48g de Mg, quantos g de MgO? (Mg=24, O=16)", o: ["40g", "60g", "80g", "100g"], a: 2},
+                {q: "Em CH₄ + 2O₂ → CO₂ + 2H₂O, quantos mols de O₂ para 4 mols de CH₄?", o: ["4 mols", "6 mols", "8 mols", "10 mols"], a: 2},
+                {q: "Se o rendimento de uma reação é 80% e teoricamente formaria 100g, quanto forma na prática?", o: ["60g", "70g", "80g", "90g"], a: 2},
+                {q: "Na reação 2Al + 3Cl₂ → 2AlCl₃, quantos mols de AlCl₃ com 6 mols de Cl₂?", o: ["2 mols", "3 mols", "4 mols", "6 mols"], a: 2},
+                {q: "Em Fe₂O₃ + 3C → 2Fe + 3CO, com 160g de Fe₂O₃, quantos g de Fe? (Fe=56, O=16)", o: ["56g", "112g", "168g", "224g"], a: 1},
+                {q: "Reagente limitante: 2H₂ + O₂ → 2H₂O. Com 2 mols de H₂ e 2 mols de O₂, qual é limitante?", o: ["H₂", "O₂", "Ambos", "Nenhum"], a: 0},
+                {q: "Em CaCO₃ → CaO + CO₂, 100g de CaCO₃ formam quanto de CaO? (Ca=40, C=12, O=16)", o: ["44g", "52g", "56g", "64g"], a: 2},
+                {q: "Na reação 4Fe + 3O₂ → 2Fe₂O₃, quantos mols de O₂ para 8 mols de Fe?", o: ["4 mols", "5 mols", "6 mols", "8 mols"], a: 2},
+                {q: "Se uma reação tem 75% de rendimento e forma 60g, quanto seria teoricamente?", o: ["45g", "60g", "75g", "80g"], a: 3},
+                {q: "Em 2Na + 2H₂O → 2NaOH + H₂, com 46g de Na, quantos g de H₂? (Na=23, H=1)", o: ["1g", "2g", "3g", "4g"], a: 1},
+                {q: "Na reação N₂ + O₂ → 2NO, quantos mols de NO com 3 mols de N₂?", o: ["3 mols", "4 mols", "5 mols", "6 mols"], a: 3},
+                {q: "Em C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, quantos mols de CO₂ com 2 mols de C₃H₈?", o: ["3 mols", "4 mols", "6 mols", "8 mols"], a: 2},
+                {q: "Com 90% de pureza, quantos g puros há em 100g de NaCl?", o: ["80g", "85g", "90g", "95g"], a: 2},
+                {q: "Na reação 2KClO₃ → 2KCl + 3O₂, quantos mols de O₂ com 4 mols de KClO₃?", o: ["4 mols", "5 mols", "6 mols", "8 mols"], a: 2},
+                {q: "Em Zn + 2HCl → ZnCl₂ + H₂, com 65g de Zn, quantos L de H₂ nas CNTP? (Zn=65)", o: ["11,2 L", "22,4 L", "33,6 L", "44,8 L"], a: 1},
+                {q: "Reagente limitante: N₂ + 3H₂ → 2NH₃. Com 1 mol de N₂ e 2 mols de H₂, qual é limitante?", o: ["N₂", "H₂", "Ambos", "Nenhum"], a: 1},
+                {q: "Em 2H₂O₂ → 2H₂O + O₂, quantos mols de O₂ com 6 mols de H₂O₂?", o: ["2 mols", "3 mols", "4 mols", "6 mols"], a: 1},
+                {q: "Na combustão C₂H₆ + O₂ → CO₂ + H₂O (balanceada), quantos mols de O₂ para 2 mols de C₂H₆?", o: ["5 mols", "6 mols", "7 mols", "8 mols"], a: 2},
+                {q: "Se o rendimento real é 48g e o teórico é 60g, qual o rendimento percentual?", o: ["70%", "75%", "80%", "85%"], a: 2},
+                {q: "Em CaO + H₂O → Ca(OH)₂, com 56g de CaO, quantos g de Ca(OH)₂? (Ca=40, O=16, H=1)", o: ["64g", "72g", "74g", "82g"], a: 2},
+                {q: "Na reação 4NH₃ + 5O₂ → 4NO + 6H₂O, quantos mols de H₂O com 8 mols de NH₃?", o: ["8 mols", "10 mols", "12 mols", "14 mols"], a: 2},
+                {q: "Em Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O, quantos mols de HCl para 2 mols de Al₂O₃?", o: ["6 mols", "8 mols", "10 mols", "12 mols"], a: 3},
+                {q: "Com 85% de rendimento, se teoricamente forma 200g, quanto forma realmente?", o: ["150g", "160g", "170g", "180g"], a: 2},
+                {q: "Na reação Mg + 2HCl → MgCl₂ + H₂, com 24g de Mg, quantos L de H₂ nas CNTP? (Mg=24)", o: ["11,2 L", "22,4 L", "33,6 L", "44,8 L"], a: 1},
+                {q: "Em 2SO₂ + O₂ → 2SO₃, quantos mols de SO₃ com 6 mols de SO₂?", o: ["3 mols", "4 mols", "5 mols", "6 mols"], a: 3},
+                {q: "Reagente limitante: 2Mg + O₂ → 2MgO. Com 3 mols de Mg e 1 mol de O₂, qual é limitante?", o: ["Mg", "O₂", "Ambos", "Nenhum"], a: 1},
+                {q: "Na reação Fe + S → FeS, com 56g de Fe e 32g de S, quantos g de FeS? (Fe=56, S=32)", o: ["44g", "66g", "88g", "110g"], a: 2},
+                {q: "Em 2Al + 3S → Al₂S₃, quantos mols de Al₂S₃ com 6 mols de Al?", o: ["2 mols", "3 mols", "4 mols", "6 mols"], a: 1},
+                {q: "Se 120g de reagente com 80% de pureza reagem, quantos g puros reagem?", o: ["80g", "86g", "92g", "96g"], a: 3},
+                {q: "Na reação C + 2S → CS₂, com 12g de C, quantos g de CS₂? (C=12, S=32)", o: ["44g", "64g", "76g", "88g"], a: 2},
+                {q: "Em 4P + 5O₂ → 2P₂O₅, quantos mols de O₂ para 8 mols de P?", o: ["8 mols", "10 mols", "12 mols", "16 mols"], a: 1},
+                {q: "Reagente em excesso: H₂ + Cl₂ → 2HCl. Com 3 mols de H₂ e 2 mols de Cl₂, quanto de H₂ sobra?", o: ["0,5 mol", "1 mol", "1,5 mol", "2 mols"], a: 1},
+                {q: "Na reação 2H₂S + SO₂ → 3S + 2H₂O, quantos mols de S com 4 mols de H₂S?", o: ["3 mols", "4 mols", "5 mols", "6 mols"], a: 3},
+                {q: "Em Ca + 2H₂O → Ca(OH)₂ + H₂, com 40g de Ca, quantos L de H₂ nas CNTP? (Ca=40)", o: ["11,2 L", "22,4 L", "33,6 L", "44,8 L"], a: 1},
+                {q: "Se o rendimento é 90% e se obteve 180g, qual era a quantidade teórica?", o: ["162g", "180g", "200g", "220g"], a: 2},
+                {q: "Na reação 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂, quantos mols de CO₂ com 6 mols de NaHCO₃?", o: ["2 mols", "3 mols", "4 mols", "6 mols"], a: 1},
+                {q: "Em 2Cu + O₂ → 2CuO, com 64g de Cu, quantos g de CuO? (Cu=64, O=16)", o: ["64g", "72g", "80g", "88g"], a: 2},
+                {q: "Na combustão completa de C₄H₁₀, quantos mols de CO₂ são formados por mol de C₄H₁₀?", o: ["2 mols", "3 mols", "4 mols", "5 mols"], a: 2},
+                {q: "Reagente limitante: 3Fe + 2O₂ → Fe₃O₄. Com 6 mols de Fe e 3 mols de O₂, qual é limitante?", o: ["Fe", "O₂", "Ambos", "Nenhum"], a: 1},
+                {q: "Em 2AgNO₃ + Cu → Cu(NO₃)₂ + 2Ag, com 170g de AgNO₃, quantos g de Ag? (Ag=108, N=14, O=16)", o: ["108g", "144g", "180g", "216g"], a: 3},
+                {q: "Na reação 2Li + 2H₂O → 2LiOH + H₂, quantos mols de H₂ com 8 mols de Li?", o: ["2 mols", "4 mols", "6 mols", "8 mols"], a: 1},
+                {q: "Se uma amostra tem 75% de pureza e pesa 200g, quantos g de impureza tem?", o: ["25g", "50g", "75g", "100g"], a: 1},
+                {q: "Em NH₄Cl → NH₃ + HCl, com 53,5g de NH₄Cl, quantos L de NH₃ nas CNTP? (NH₄Cl=53,5)", o: ["11,2 L", "22,4 L", "33,6 L", "44,8 L"], a: 1},
+                {q: "Na reação 2C + O₂ → 2CO, quantos mols de CO com 6 mols de C?", o: ["3 mols", "4 mols", "5 mols", "6 mols"], a: 3},
+                {q: "Em Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃, com 331g de Pb(NO₃)₂, quantos g de PbI₂? (Pb=207, I=127, N=14, O=16)", o: ["345g", "405g", "461g", "520g"], a: 2},
+                {q: "Reagente em excesso: 2Na + Cl₂ → 2NaCl. Com 4 mols de Na e 1,5 mol de Cl₂, quanto de Na sobra?", o: ["0,5 mol", "1 mol", "1,5 mol", "2 mols"], a: 1},
+                {q: "Na reação C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂, quantos mols de CO₂ com 3 mols de glicose?", o: ["3 mols", "4 mols", "5 mols", "6 mols"], a: 3}
+            ]
+        };
+
+        let currentTopic = 'mol';
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            currentTopic = tabName;
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            loadQuiz();
+        }
+
+        function openSubTab(topic, subTab) {
+            const subTabs = document.querySelectorAll(`#${topic} .sub-tab-content`);
+            const subButtons = document.querySelectorAll(`#${topic} .sub-tab-button`);
+            
+            subTabs.forEach(tab => tab.classList.remove('active'));
+            subButtons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`${topic}-${subTab}`).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (subTab === 'quiz') {
+                currentQuestionIndex = 0;
+                selectedAnswer = null;
+                loadQuiz();
+            }
+        }
+
+        function loadQuiz() {
+            const container = document.getElementById(`${currentTopic}-quiz-container`);
+            const questions = quizData[currentTopic];
+            const q = questions[currentQuestionIndex];
+            
+            let html = `
+                <div class="question-counter">Questão ${currentQuestionIndex + 1} de ${questions.length}</div>
+                <div class="question">${q.q}</div>
+                <div class="options">
+            `;
+            
+            q.o.forEach((option, index) => {
+                html += `<div class="option" onclick="selectAnswer(${index})">${option}</div>`;
+            });
+            
+            html += `
+                </div>
+                <div class="navigation">
+                    <button class="nav-button" onclick="prevQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''}>← Anterior</button>
+                    <button class="nav-button" onclick="nextQuestion()" ${currentQuestionIndex === questions.length - 1 ? 'disabled' : ''}>Próxima →</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function selectAnswer(index) {
+            const questions = quizData[currentTopic];
+            const q = questions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            options[index].classList.add('selected');
+            
+            if (index === q.a) {
+                options[index].classList.add('correct');
+            } else {
+                options[index].classList.add('incorrect');
+                options[q.a].classList.add('correct');
+            }
+            
+            selectedAnswer = index;
+        }
+
+        function nextQuestion() {
+            const questions = quizData[currentTopic];
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                selectedAnswer = null;
+                loadQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                selectedAnswer = null;
+                loadQuiz();
+            }
+        }
+
+        // Inicializar o quiz
+        window.onload = () => {
+            loadQuiz();
+        };
+    </script>
+</body>
+</html>
